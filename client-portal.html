@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Orders — IAM Portal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * {margin:0;padding:0;box-sizing:border-box}
+    
+    :root {
+      --maroon: #6B1C2A;
+      --cream: #F5F0E8;
+      --black: #0A0A0A;
+      --white: #FFFFFF;
+    }
+    
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--black);
+      color: var(--cream);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      padding: 24px 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1000;
+      background: rgba(10,10,10,0.95);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(245,240,232,0.05);
+    }
+    
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 24px;
+      letter-spacing: 4px;
+      color: var(--maroon);
+      text-shadow: -2px -2px 0 var(--cream), 2px -2px 0 var(--cream), -2px 2px 0 var(--cream), 2px 2px 0 var(--cream);
+      text-decoration: none;
+    }
+    
+    .nav-links { display: flex; gap: 48px; list-style: none; }
+    .nav-links a { color: var(--cream); text-decoration: none; font-size: 12px; font-weight: 500; letter-spacing: 3px; text-transform: uppercase; transition: color 0.3s; }
+    .nav-links a:hover { color: var(--maroon); }
+    .nav-links a.active { color: var(--maroon); }
+    
+    .page-header {
+      padding: 140px 48px 60px;
+      text-align: center;
+      background: linear-gradient(180deg, rgba(107,28,42,0.1) 0%, var(--black) 100%);
+    }
+    .page-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(48px, 10vw, 80px); letter-spacing: 8px; }
+    .page-subtitle { font-size: 12px; letter-spacing: 4px; text-transform: uppercase; color: rgba(245,240,232,0.5); margin-top: 12px; }
+    
+    .login-section {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 60px 48px 120px;
+    }
+    
+    .login-form {
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(245,240,232,0.05);
+      border-radius: 8px;
+      padding: 40px;
+    }
+    
+    .form-group { margin-bottom: 20px; }
+    .form-group label { display: block; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: rgba(245,240,232,0.5); margin-bottom: 8px; }
+    .form-group input {
+      width: 100%;
+      padding: 14px;
+      background: var(--black);
+      border: 1px solid rgba(245,240,232,0.1);
+      border-radius: 4px;
+      color: var(--cream);
+      font-size: 14px;
+      font-family: 'Inter', sans-serif;
+    }
+    .form-group input:focus { outline: none; border-color: var(--maroon); }
+    
+    .submit-btn {
+      width: 100%;
+      padding: 16px;
+      background: var(--maroon);
+      color: var(--cream);
+      border: none;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 14px;
+      letter-spacing: 3px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .submit-btn:hover { background: #8B2438; }
+    
+    .orders-section {
+      padding: 60px 48px 120px;
+      max-width: 1000px;
+      margin: 0 auto;
+      display: none;
+    }
+    .orders-section.show { display: block; }
+    
+    .logout-btn {
+      display: inline-block;
+      padding: 10px 20px;
+      background: transparent;
+      color: var(--cream);
+      border: 1px solid rgba(245,240,232,0.2);
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.3s;
+      margin-bottom: 32px;
+    }
+    .logout-btn:hover { border-color: var(--maroon); color: var(--maroon); }
+    
+    .orders-list { display: flex; flex-direction: column; gap: 20px; }
+    
+    .order-card {
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(245,240,232,0.05);
+      border-radius: 8px;
+      padding: 28px;
+    }
+    
+    .order-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(245,240,232,0.05);
+    }
+    
+    .order-id {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 18px;
+      letter-spacing: 2px;
+    }
+    
+    .order-status {
+      padding: 6px 14px;
+      border-radius: 100px;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+    .order-status.pending { background: rgba(107,28,42,0.3); color: #E8646B; }
+    .order-status.shipped { background: rgba(107,28,42,0.3); color: #F5A623; }
+    .order-status.delivered { background: rgba(107,28,42,0.3); color: #4CAF50; }
+    
+    .order-items { margin-bottom: 16px; }
+    .order-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      font-size: 14px;
+    }
+    .order-item-name { color: rgba(245,240,232,0.8); }
+    .order-item-price { color: var(--cream); }
+    
+    .order-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 16px;
+      border-top: 1px solid rgba(245,240,232,0.05);
+    }
+    
+    .order-total {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 22px;
+      letter-spacing: 2px;
+    }
+    
+    .tracking-id {
+      font-size: 12px;
+      color: rgba(245,240,232,0.5);
+    }
+    .tracking-id span { color: var(--cream); font-weight: 600; }
+    
+    .order-date {
+      font-size: 11px;
+      color: rgba(245,240,232,0.4);
+      letter-spacing: 1px;
+    }
+    
+    .no-orders {
+      text-align: center;
+      padding: 60px 24px;
+      color: rgba(245,240,232,0.5);
+    }
+    .no-orders h3 { font-family: 'Bebas Neue', sans-serif; letter-spacing: 3px; margin-bottom: 12px; }
+    
+    .error-msg {
+      text-align: center;
+      padding: 16px;
+      background: rgba(232,100,107,0.1);
+      border: 1px solid rgba(232,100,107,0.3);
+      border-radius: 4px;
+      color: #E8646B;
+      font-size: 13px;
+      margin-bottom: 20px;
+      display: none;
+    }
+    .error-msg.show { display: block; }
+    
+    @media (max-width: 768px) {
+      nav { padding: 16px 24px; }
+      .nav-links { display: none; }
+      .page-header { padding: 120px 24px 40px; }
+      .login-section, .orders-section { padding: 40px 24px 80px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">IAM</a>
+  <ul class="nav-links">
+    <li><a href="shop.html">Shop</a></li>
+    <li><a href="client-portal.html" class="active">Portal</a></li>
+  </ul>
+</nav>
+
+<section class="page-header">
+  <h1 class="page-title">MY ORDERS</h1>
+  <p class="page-subtitle">Track your purchases</p>
+</section>
+
+<section class="login-section" id="loginSection">
+  <div class="login-form">
+    <div class="error-msg" id="errorMsg">No orders found for this email. Please check and try again.</div>
+    <form onsubmit="lookupOrders(event)">
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" id="loginEmail" required placeholder="Enter the email you used to order">
+      </div>
+      <button type="submit" class="submit-btn">View My Orders</button>
+    </form>
+  </div>
+</section>
+
+<section class="orders-section" id="ordersSection">
+  <button class="logout-btn" onclick="logout()">← Look Up Different Email</button>
+  <div class="orders-list" id="ordersList"></div>
+</section>
+
+<script>
+const API_URL = 'http://localhost:3001/api';
+
+function lookupOrders(e) {
+  e.preventDefault();
+  const email = document.getElementById('loginEmail').value;
+  localStorage.setItem('iam_portal_email', email);
+  loadOrders(email);
+}
+
+async function loadOrders(email) {
+  try {
+    const res = await fetch(`${API_URL}/clients/${encodeURIComponent(email)}/orders`);
+    if (!res.ok) throw new Error('Not found');
+    const orders = await res.json();
+    renderOrders(orders);
+  } catch (e) {
+    document.getElementById('errorMsg').classList.add('show');
+    document.getElementById('loginEmail').value = '';
+  }
+}
+
+function renderOrders(orders) {
+  document.getElementById('errorMsg').classList.remove('show');
+  document.getElementById('loginSection').style.display = 'none';
+  document.getElementById('ordersSection').classList.add('show');
+  
+  const list = document.getElementById('ordersList');
+  if (orders.length === 0) {
+    list.innerHTML = '<div class="no-orders"><h3>NO ORDERS YET</h3><p>You haven\'t placed any orders with this email.</p></div>';
+    return;
+  }
+  
+  list.innerHTML = orders.map(order => `
+    <div class="order-card">
+      <div class="order-header">
+        <div>
+          <div class="order-id">ORDER #${order.id}</div>
+          <div class="order-date">${new Date(order.created_at).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</div>
+        </div>
+        <div class="order-status ${order.status}">${order.status}</div>
+      </div>
+      <div class="order-items">
+        ${(order.items || []).map(item => `
+          <div class="order-item">
+            <span class="order-item-name">${item.name} × ${item.qty}</span>
+            <span class="order-item-price">$${(item.price * item.qty).toFixed(2)}</span>
+          </div>
+        `).join('')}
+      </div>
+      <div class="order-footer">
+        <span class="order-total">$${parseFloat(order.total).toFixed(2)}</span>
+        ${order.tracking_id ? `<div class="tracking-id">Tracking: <span>${order.tracking_id}</span></div>` : ''}
+      </div>
+    </div>
+  `).join('');
+}
+
+function logout() {
+  localStorage.removeItem('iam_portal_email');
+  document.getElementById('loginSection').style.display = 'block';
+  document.getElementById('ordersSection').classList.remove('show');
+  document.getElementById('loginEmail').value = '';
+}
+
+// Auto-login if saved email
+const savedEmail = localStorage.getItem('iam_portal_email');
+if (savedEmail) {
+  document.getElementById('loginEmail').value = savedEmail;
+  loadOrders(savedEmail);
+}
+</script>
+
+</body>
+</html>

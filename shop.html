@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop — IAM</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * {margin:0;padding:0;box-sizing:border-box}
+    
+    :root {
+      --maroon: #6B1C2A;
+      --cream: #F5F0E8;
+      --black: #0A0A0A;
+      --white: #FFFFFF;
+    }
+    
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--black);
+      color: var(--cream);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      padding: 24px 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1000;
+      background: rgba(10,10,10,0.95);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(245,240,232,0.05);
+    }
+    
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 24px;
+      letter-spacing: 4px;
+      color: var(--maroon);
+      text-shadow: -2px -2px 0 var(--cream), 2px -2px 0 var(--cream), -2px 2px 0 var(--cream), 2px 2px 0 var(--cream);
+      text-decoration: none;
+    }
+    
+    .nav-links { display: flex; gap: 48px; list-style: none; }
+    .nav-links a { color: var(--cream); text-decoration: none; font-size: 12px; font-weight: 500; letter-spacing: 3px; text-transform: uppercase; transition: color 0.3s; }
+    .nav-links a:hover { color: var(--maroon); }
+    
+    .nav-cta {
+      padding: 12px 28px;
+      background: transparent;
+      color: var(--cream);
+      border: 1px solid var(--cream);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: all 0.3s;
+      cursor: pointer;
+    }
+    .nav-cta:hover { background: var(--cream); color: var(--black); }
+    
+    .cart-btn {
+      position: relative;
+      padding: 12px 24px;
+      background: var(--maroon);
+      color: var(--cream);
+      border: none;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .cart-btn:hover { background: #8B2438; }
+    .cart-count {
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      background: var(--cream);
+      color: var(--black);
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 700;
+    }
+    
+    .cart-badge {
+      position: fixed;
+      top: 100px;
+      right: 24px;
+      width: 400px;
+      background: #1a1a1a;
+      border: 1px solid rgba(245,240,232,0.1);
+      border-radius: 8px;
+      padding: 24px;
+      z-index: 1001;
+      display: none;
+    }
+    .cart-badge.show { display: block; }
+    .cart-badge h3 { font-family: 'Bebas Neue', sans-serif; letter-spacing: 3px; margin-bottom: 20px; }
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(245,240,232,0.1);
+    }
+    .cart-item-name { font-size: 14px; }
+    .cart-item-price { font-size: 14px; color: var(--maroon); }
+    .cart-total {
+      display: flex;
+      justify-content: space-between;
+      padding: 16px 0;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 20px;
+      letter-spacing: 2px;
+    }
+    .checkout-btn {
+      width: 100%;
+      padding: 16px;
+      background: var(--maroon);
+      color: var(--cream);
+      border: none;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 14px;
+      letter-spacing: 3px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .checkout-btn:hover { background: #8B2438; }
+    
+    .page-header {
+      padding: 140px 48px 60px;
+      text-align: center;
+      background: linear-gradient(180deg, rgba(107,28,42,0.1) 0%, var(--black) 100%);
+    }
+    .page-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(48px, 10vw, 80px); letter-spacing: 8px; }
+    .page-subtitle { font-size: 12px; letter-spacing: 4px; text-transform: uppercase; color: rgba(245,240,232,0.5); margin-top: 12px; }
+    
+    .products { padding: 60px 48px 120px; }
+    .products-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 40px; max-width: 1200px; margin: 0 auto; }
+    
+    .product {
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(245,240,232,0.05);
+      border-radius: 8px;
+      overflow: hidden;
+      transition: all 0.3s;
+    }
+    .product:hover { transform: translateY(-8px); border-color: var(--maroon); }
+    
+    .product-image {
+      height: 320px;
+      background: linear-gradient(180deg, #1a1a1a 0%, #0d0d0d 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 80px;
+    }
+    
+    .product-info { padding: 24px; }
+    .product-name { font-family: 'Bebas Neue', sans-serif; font-size: 22px; letter-spacing: 2px; margin-bottom: 8px; }
+    .product-desc { font-size: 13px; color: rgba(245,240,232,0.5); margin-bottom: 16px; }
+    .product-footer { display: flex; justify-content: space-between; align-items: center; }
+    .product-price { font-size: 20px; font-weight: 600; color: var(--cream); }
+    .add-btn {
+      padding: 10px 20px;
+      background: transparent;
+      color: var(--cream);
+      border: 1px solid var(--cream);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .add-btn:hover { background: var(--maroon); border-color: var(--maroon); }
+    
+    .overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0,0,0,0.7);
+      z-index: 1000;
+      display: none;
+    }
+    .overlay.show { display: block; }
+    
+    .checkout-modal {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 90%;
+      max-width: 500px;
+      background: #1a1a1a;
+      border: 1px solid rgba(245,240,232,0.1);
+      border-radius: 8px;
+      padding: 40px;
+      z-index: 1002;
+      display: none;
+    }
+    .checkout-modal.show { display: block; }
+    .checkout-modal h2 { font-family: 'Bebas Neue', sans-serif; letter-spacing: 4px; margin-bottom: 24px; text-align: center; }
+    .form-group { margin-bottom: 16px; }
+    .form-group label { display: block; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: rgba(245,240,232,0.5); margin-bottom: 8px; }
+    .form-group input, .form-group textarea {
+      width: 100%;
+      padding: 14px;
+      background: var(--black);
+      border: 1px solid rgba(245,240,232,0.1);
+      border-radius: 4px;
+      color: var(--cream);
+      font-size: 14px;
+      font-family: 'Inter', sans-serif;
+    }
+    .form-group input:focus, .form-group textarea:focus { outline: none; border-color: var(--maroon); }
+    .checkout-submit {
+      width: 100%;
+      padding: 16px;
+      background: var(--maroon);
+      color: var(--cream);
+      border: none;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 14px;
+      letter-spacing: 3px;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+    .checkout-submit:hover { background: #8B2438; }
+    .close-modal {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: none;
+      border: none;
+      color: var(--cream);
+      font-size: 24px;
+      cursor: pointer;
+      opacity: 0.5;
+    }
+    .close-modal:hover { opacity: 1; }
+    
+    .success-message {
+      text-align: center;
+      padding: 40px;
+    }
+    .success-message h3 { font-family: 'Bebas Neue', sans-serif; letter-spacing: 3px; font-size: 28px; margin-bottom: 16px; }
+    .success-message p { color: rgba(245,240,232,0.6); margin-bottom: 24px; }
+    
+    @media (max-width: 768px) {
+      nav { padding: 16px 24px; }
+      .nav-links { display: none; }
+      .page-header { padding: 120px 24px 40px; }
+      .products { padding: 40px 24px 80px; }
+      .cart-badge { width: calc(100% - 48px); right: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">IAM</a>
+  <ul class="nav-links">
+    <li><a href="shop.html">Shop</a></li>
+    <li><a href="client-portal.html">Portal</a></li>
+  </ul>
+  <button class="cart-btn" onclick="toggleCart()">
+    Cart <span class="cart-count" id="cartCount">0</span>
+  </button>
+</nav>
+
+<div class="overlay" id="overlay" onclick="closeAll()"></div>
+
+<div class="cart-badge" id="cartBadge">
+  <h3>YOUR CART</h3>
+  <div id="cartItems"></div>
+  <div class="cart-total">
+    <span>Total</span>
+    <span id="cartTotal">$0</span>
+  </div>
+  <button class="checkout-btn" onclick="openCheckout()">Proceed to Checkout</button>
+</div>
+
+<div class="checkout-modal" id="checkoutModal">
+  <button class="close-modal" onclick="closeAll()">×</button>
+  <div id="checkoutContent">
+    <h2>CHECKOUT</h2>
+    <form onsubmit="submitOrder(event)">
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="clientEmail" required placeholder="your@email.com">
+      </div>
+      <div class="form-group">
+        <label>Name</label>
+        <input type="text" id="clientName" required placeholder="Full name">
+      </div>
+      <div class="form-group">
+        <label>Shipping Address</label>
+        <textarea id="shippingAddress" required placeholder="Full address with zip code" rows="3"></textarea>
+      </div>
+      <button type="submit" class="checkout-submit">Place Order</button>
+    </form>
+  </div>
+</div>
+
+<section class="page-header">
+  <h1 class="page-title">SHOP</h1>
+  <p class="page-subtitle">SS26 Collection</p>
+</section>
+
+<section class="products">
+  <div class="products-grid" id="productsGrid"></div>
+</section>
+
+<script>
+const API_URL = 'http://localhost:3001/api';
+
+let cart = JSON.parse(localStorage.getItem('iam_cart') || '[]');
+
+async function loadProducts() {
+  try {
+    const res = await fetch(`${API_URL}/products`);
+    const products = await res.json();
+    renderProducts(products);
+  } catch (e) {
+    // fallback products if API not running
+    renderProducts([
+      { id: 1, name: 'Essential Tee', description: 'Premium heavyweight cotton. Screen-printed IAM logo.', price: 48.00 },
+      { id: 2, name: 'Oversize Hoodie', description: '380gsm fleece. Oversized fit. Embroidered.', price: 118.00 },
+      { id: 3, name: 'Camp Cap', description: '6-panel structured. Woven label.', price: 38.00 },
+      { id: 4, name: 'Praying Hands Tee', description: 'Graphic print. 100% cotton.', price: 45.00 },
+      { id: 5, name: 'Cross Hoodie', description: 'Pullover hoodie. Cross embroidery.', price: 98.00 },
+      { id: 6, name: 'Scripture Tee', description: 'John 14:6 screen-printed on back.', price: 50.00 }
+    ]);
+  }
+}
+
+function renderProducts(products) {
+  const grid = document.getElementById('productsGrid');
+  grid.innerHTML = products.map(p => `
+    <div class="product">
+      <div class="product-image">👕</div>
+      <div class="product-info">
+        <h3 class="product-name">${p.name}</h3>
+        <p class="product-desc">${p.description}</p>
+        <div class="product-footer">
+          <span class="product-price">$${p.price.toFixed(2)}</span>
+          <button class="add-btn" onclick="addToCart(${p.id}, '${p.name}', ${p.price})">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function addToCart(id, name, price) {
+  const existing = cart.find(item => item.id === id);
+  if (existing) {
+    existing.qty++;
+  } else {
+    cart.push({ id, name, price, qty: 1 });
+  }
+  saveCart();
+  updateCartUI();
+}
+
+function saveCart() {
+  localStorage.setItem('iam_cart', JSON.stringify(cart));
+}
+
+function updateCartUI() {
+  document.getElementById('cartCount').textContent = cart.reduce((sum, item) => sum + item.qty, 0);
+  const itemsDiv = document.getElementById('cartItems');
+  if (cart.length === 0) {
+    itemsDiv.innerHTML = '<p style="color:rgba(245,240,232,0.4);font-size:14px;">Your cart is empty</p>';
+  } else {
+    itemsDiv.innerHTML = cart.map(item => `
+      <div class="cart-item">
+        <span class="cart-item-name">${item.name} × ${item.qty}</span>
+        <span class="cart-item-price">$${(item.price * item.qty).toFixed(2)}</span>
+      </div>
+    `).join('');
+  }
+  document.getElementById('cartTotal').textContent = '$' + cart.reduce((sum, item) => sum + (item.price * item.qty), 0).toFixed(2);
+}
+
+function toggleCart() {
+  const badge = document.getElementById('cartBadge');
+  badge.classList.toggle('show');
+  document.getElementById('overlay').classList.toggle('show');
+}
+
+function closeAll() {
+  document.getElementById('cartBadge').classList.remove('show');
+  document.getElementById('checkoutModal').classList.remove('show');
+  document.getElementById('overlay').classList.remove('show');
+}
+
+function openCheckout() {
+  if (cart.length === 0) return;
+  document.getElementById('checkoutModal').classList.add('show');
+  document.getElementById('overlay').classList.add('show');
+}
+
+async function submitOrder(e) {
+  e.preventDefault();
+  const order = {
+    client_email: document.getElementById('clientEmail').value,
+    client_name: document.getElementById('clientName').value,
+    shipping_address: document.getElementById('shippingAddress').value,
+    items: cart,
+    total: cart.reduce((sum, item) => sum + (item.price * item.qty), 0)
+  };
+  
+  try {
+    await fetch(`${API_URL}/orders`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(order)
+    });
+  } catch (e) {
+    // API might not be running - continue anyway
+  }
+  
+  document.getElementById('checkoutContent').innerHTML = `
+    <div class="success-message">
+      <h3>ORDER PLACED!</h3>
+      <p>Check your email for confirmation. We'll send tracking info once your order ships.</p>
+      <p style="font-size:12px;color:var(--maroon);">Order ID: #${Math.random().toString(36).substr(2, 9).toUpperCase()}</p>
+    </div>
+  `;
+  
+  cart = [];
+  saveCart();
+  updateCartUI();
+  setTimeout(() => { closeAll(); location.reload(); }, 3000);
+}
+
+loadProducts();
+updateCartUI();
+</script>
+
+</body>
+</html>

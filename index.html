@@ -25,21 +25,6 @@
       overflow-x: hidden;
     }
     
-    /* LOGO SVG STYLE */
-    .logo-iam {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 48px;
-      letter-spacing: 8px;
-      color: var(--maroon);
-      text-shadow: 
-        -3px -3px 0 var(--cream),
-        3px -3px 0 var(--cream),
-        -3px 3px 0 var(--cream),
-        3px 3px 0 var(--cream),
-        0 0 20px rgba(107,28,42,0.3);
-      display: inline-block;
-    }
-    
     /* NAV */
     nav {
       position: fixed;
@@ -66,6 +51,7 @@
         2px -2px 0 var(--cream),
         -2px 2px 0 var(--cream),
         2px 2px 0 var(--cream);
+      text-decoration: none;
     }
     
     .nav-links {
@@ -85,6 +71,24 @@
     }
     
     .nav-links a:hover { color: var(--maroon); }
+    
+    .nav-cta {
+      padding: 12px 28px;
+      background: transparent;
+      color: var(--cream);
+      border: 1px solid var(--cream);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: all 0.3s;
+    }
+    
+    .nav-cta:hover {
+      background: var(--cream);
+      color: var(--black);
+    }
     
     /* HERO */
     .hero {
@@ -158,78 +162,6 @@
       line-height: 1.1;
       max-width: 900px;
       margin: 0 auto;
-    }
-    
-    /* COLLECTION */
-    .collection {
-      padding: 120px 48px;
-      background: var(--black);
-    }
-    
-    .section-header {
-      text-align: center;
-      margin-bottom: 80px;
-    }
-    
-    .section-label {
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: 6px;
-      text-transform: uppercase;
-      color: rgba(245,240,232,0.4);
-      margin-bottom: 16px;
-    }
-    
-    .section-title {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: clamp(32px, 6vw, 56px);
-      letter-spacing: 4px;
-    }
-    
-    .products-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-      gap: 40px;
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-    
-    .product {
-      text-align: center;
-    }
-    
-    .product-image {
-      height: 400px;
-      background: linear-gradient(180deg, #1a1a1a 0%, #0d0d0d 100%);
-      margin-bottom: 24px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 100px;
-      transition: transform 0.4s;
-    }
-    
-    .product:hover .product-image {
-      transform: scale(1.02);
-    }
-    
-    .product-name {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 24px;
-      letter-spacing: 3px;
-      margin-bottom: 8px;
-    }
-    
-    .product-desc {
-      font-size: 13px;
-      color: rgba(245,240,232,0.5);
-      margin-bottom: 16px;
-    }
-    
-    .product-price {
-      font-size: 18px;
-      font-weight: 600;
-      color: var(--cream);
     }
     
     /* MANIFESTO */
@@ -342,16 +274,12 @@
       
       .hero { padding: 100px 24px 60px; }
       
-      .statement, .collection, .manifesto {
+      .statement, .manifesto {
         padding: 80px 24px;
       }
       
-      .products-grid {
-        grid-template-columns: 1fr;
-      }
-      
-      .product-image {
-        height: 320px;
+      .hero-logo {
+        letter-spacing: 12px;
       }
     }
   </style>
@@ -360,19 +288,19 @@
 
   <!-- NAV -->
   <nav>
-    <div class="nav-logo">IAM</div>
+    <a href="index.html" class="nav-logo">IAM</a>
     <ul class="nav-links">
-      <li><a href="#collection">Collection</a></li>
-      <li><a href="#manifesto">Our Faith</a></li>
+      <li><a href="shop.html">Shop</a></li>
+      <li><a href="client-portal.html">Portal</a></li>
     </ul>
-    <a href="#collection" class="cta" style="padding:12px 28px;font-size:10px;">Shop Now</a>
+    <a href="shop.html" class="nav-cta">Shop Now</a>
   </nav>
 
   <!-- HERO -->
   <section class="hero">
     <div class="hero-logo">IAM</div>
     <p class="tagline">Faith In Every Thread</p>
-    <a href="#collection" class="cta">View Collection</a>
+    <a href="shop.html" class="cta">View Collection</a>
   </section>
 
   <!-- STATEMENT -->
@@ -380,41 +308,9 @@
     <h2>WE ARE NOT OF THIS WORLD.<br>WE ARE FOR SOMETHING MORE.</h2>
   </section>
 
-  <!-- COLLECTION -->
-  <section class="collection" id="collection">
-    <div class="section-header">
-      <p class="section-label">SS26 Collection</p>
-      <h2 class="section-title">THE DROPS</h2>
-    </div>
-    
-    <div class="products-grid">
-      <div class="product">
-        <div class="product-image">👕</div>
-        <h3 class="product-name">Essential Tee</h3>
-        <p class="product-desc">Premium heavyweight cotton. Screen-printed.</p>
-        <p class="product-price">$48</p>
-      </div>
-      
-      <div class="product">
-        <div class="product-image">🧥</div>
-        <h3 class="product-name">Over hoodie</h3>
-        <p class="product-desc">380gsm fleece. Oversized fit. Embroidered.</p>
-        <p class="product-price">$118</p>
-      </div>
-      
-      <div class="product">
-        <div class="product-image">🧢</div>
-        <h3 class="product-name">Camp Cap</h3>
-        <p class="product-desc">6-panel structured. Woven label.</p>
-        <p class="product-price">$38</p>
-      </div>
-    </div>
-  </section>
-
   <!-- MANIFESTO -->
-  <section class="manifesto" id="manifesto">
+  <section class="manifesto">
     <div class="manifesto-content">
-      <p class="section-label">Our Foundation</p>
       <p class="manifesto-quote">I am the way, the truth, and the life. No one comes to the Father except through me.</p>
       <p class="manifesto-ref">— John 14:6</p>
     </div>
