@@ -4,14 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>IAM — Faith In Every Thread</title>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
   <style>
     * {margin:0;padding:0;box-sizing:border-box}
     
     :root {
+      --maroon: #6B1C2A;
+      --cream: #F5F0E8;
       --black: #0A0A0A;
       --white: #FFFFFF;
-      --red: #E31B23;
     }
     
     html { scroll-behavior: smooth; }
@@ -19,9 +20,24 @@
     body {
       font-family: 'Inter', sans-serif;
       background: var(--black);
-      color: var(--white);
+      color: var(--cream);
       line-height: 1.6;
       overflow-x: hidden;
+    }
+    
+    /* LOGO SVG STYLE */
+    .logo-iam {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 48px;
+      letter-spacing: 8px;
+      color: var(--maroon);
+      text-shadow: 
+        -3px -3px 0 var(--cream),
+        3px -3px 0 var(--cream),
+        -3px 3px 0 var(--cream),
+        3px 3px 0 var(--cream),
+        0 0 20px rgba(107,28,42,0.3);
+      display: inline-block;
     }
     
     /* NAV */
@@ -30,77 +46,45 @@
       top: 0;
       left: 0;
       right: 0;
-      padding: 20px 40px;
+      padding: 24px 48px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       z-index: 1000;
       background: rgba(10,10,10,0.95);
       backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(245,240,232,0.05);
     }
     
-    .logo {
-      font-family: 'Playfair Display', serif;
-      font-size: 28px;
-      font-weight: 700;
-      letter-spacing: 6px;
-      color: var(--white);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    
-    .logo .dot {
-      width: 10px;
-      height: 10px;
-      background: var(--red);
-      border-radius: 50%;
-      margin: 0 4px;
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 24px;
+      letter-spacing: 4px;
+      color: var(--maroon);
+      text-shadow: 
+        -2px -2px 0 var(--cream),
+        2px -2px 0 var(--cream),
+        -2px 2px 0 var(--cream),
+        2px 2px 0 var(--cream);
     }
     
     .nav-links {
       display: flex;
-      gap: 40px;
+      gap: 48px;
       list-style: none;
     }
     
     .nav-links a {
-      color: var(--white);
+      color: var(--cream);
       text-decoration: none;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 500;
-      letter-spacing: 2px;
+      letter-spacing: 3px;
       text-transform: uppercase;
       transition: color 0.3s;
     }
     
-    .nav-links a:hover { color: var(--red); }
-    
-    .btn {
-      padding: 14px 32px;
-      border: none;
-      border-radius: 50px;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: all 0.3s;
-      text-decoration: none;
-      display: inline-block;
-    }
-    
-    .btn-primary {
-      background: var(--red);
-      color: var(--white);
-      box-shadow: 0 0 30px rgba(227,27,35,0.4);
-    }
-    
-    .btn-primary:hover {
-      background: #c4171d;
-      transform: translateY(-2px);
-      box-shadow: 0 0 40px rgba(227,27,35,0.5);
-    }
+    .nav-links a:hover { color: var(--maroon); }
     
     /* HERO */
     .hero {
@@ -110,284 +94,264 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 120px 40px 80px;
+      padding: 120px 24px 80px;
       position: relative;
+      background: 
+        radial-gradient(ellipse at 50% 0%, rgba(107,28,42,0.15) 0%, transparent 60%),
+        var(--black);
     }
     
     .hero-logo {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(72px, 15vw, 140px);
-      font-weight: 800;
-      letter-spacing: 12px;
-      margin-bottom: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    
-    .hero-logo .dot {
-      width: 16px;
-      height: 16px;
-      background: var(--red);
-      border-radius: 50%;
-      margin-left: 16px;
-      box-shadow: 0 0 40px rgba(227,27,35,0.6);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(100px, 25vw, 220px);
+      letter-spacing: 20px;
+      color: var(--maroon);
+      text-shadow: 
+        -4px -4px 0 var(--cream),
+        4px -4px 0 var(--cream),
+        -4px 4px 0 var(--cream),
+        4px 4px 0 var(--cream),
+        0 0 60px rgba(107,28,42,0.4);
+      line-height: 0.9;
+      margin-bottom: 32px;
     }
     
     .tagline {
-      font-size: 14px;
+      font-size: 11px;
       font-weight: 500;
-      letter-spacing: 6px;
+      letter-spacing: 8px;
       text-transform: uppercase;
-      color: rgba(255,255,255,0.6);
-      margin-bottom: 48px;
+      color: rgba(245,240,232,0.5);
+      margin-bottom: 56px;
     }
     
-    .hero .btn {
-      padding: 18px 48px;
-      font-size: 13px;
+    .cta {
+      display: inline-block;
+      padding: 18px 56px;
+      background: transparent;
+      color: var(--cream);
+      border: 1px solid var(--cream);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: all 0.4s;
     }
     
-    /* PRODUCTS */
-    .products {
-      padding: 100px 40px;
+    .cta:hover {
+      background: var(--cream);
+      color: var(--black);
+    }
+    
+    /* STATEMENT */
+    .statement {
+      padding: 120px 48px;
+      text-align: center;
+      background: var(--maroon);
+    }
+    
+    .statement h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(36px, 8vw, 72px);
+      letter-spacing: 6px;
+      line-height: 1.1;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    
+    /* COLLECTION */
+    .collection {
+      padding: 120px 48px;
+      background: var(--black);
     }
     
     .section-header {
       text-align: center;
-      margin-bottom: 60px;
+      margin-bottom: 80px;
+    }
+    
+    .section-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 6px;
+      text-transform: uppercase;
+      color: rgba(245,240,232,0.4);
+      margin-bottom: 16px;
     }
     
     .section-title {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(28px, 5vw, 42px);
-      font-weight: 700;
-      margin-bottom: 12px;
-    }
-    
-    .section-subtitle {
-      font-size: 13px;
-      color: rgba(255,255,255,0.5);
-      letter-spacing: 3px;
-      text-transform: uppercase;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(32px, 6vw, 56px);
+      letter-spacing: 4px;
     }
     
     .products-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 32px;
-      max-width: 1100px;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 40px;
+      max-width: 1200px;
       margin: 0 auto;
     }
     
-    .product-card {
-      background: rgba(255,255,255,0.02);
-      border: 1px solid rgba(255,255,255,0.05);
-      border-radius: 16px;
-      overflow: hidden;
-      transition: all 0.4s;
-    }
-    
-    .product-card:hover {
-      transform: translateY(-8px);
-      border-color: rgba(227,27,35,0.3);
-      box-shadow: 0 20px 60px rgba(227,27,35,0.15);
+    .product {
+      text-align: center;
     }
     
     .product-image {
-      height: 320px;
-      background: linear-gradient(135deg, #1a1a1a 0%, #0d0d0d 100%);
+      height: 400px;
+      background: linear-gradient(180deg, #1a1a1a 0%, #0d0d0d 100%);
+      margin-bottom: 24px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 80px;
+      font-size: 100px;
+      transition: transform 0.4s;
     }
     
-    .product-info {
-      padding: 28px;
+    .product:hover .product-image {
+      transform: scale(1.02);
     }
     
     .product-name {
-      font-family: 'Playfair Display', serif;
-      font-size: 18px;
-      font-weight: 600;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 24px;
+      letter-spacing: 3px;
       margin-bottom: 8px;
     }
     
     .product-desc {
       font-size: 13px;
-      color: rgba(255,255,255,0.5);
+      color: rgba(245,240,232,0.5);
       margin-bottom: 16px;
     }
     
-    .product-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    
     .product-price {
-      font-size: 22px;
-      font-weight: 700;
-      color: var(--red);
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--cream);
     }
     
-    .product-btn {
-      padding: 10px 20px;
-      background: var(--red);
-      color: var(--white);
-      border: none;
-      border-radius: 50px;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: all 0.3s;
+    /* MANIFESTO */
+    .manifesto {
+      padding: 120px 48px;
+      background: #0d0d0d;
     }
     
-    .product-btn:hover {
-      background: #c4171d;
-      box-shadow: 0 0 20px rgba(227,27,35,0.4);
-    }
-    
-    /* BELIEFS */
-    .beliefs {
-      padding: 100px 40px;
-      background: rgba(255,255,255,0.01);
-    }
-    
-    .beliefs-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 40px;
-      max-width: 1100px;
+    .manifesto-content {
+      max-width: 700px;
       margin: 0 auto;
-    }
-    
-    .belief-card {
-      padding: 40px;
       text-align: center;
     }
     
-    .belief-icon {
-      font-size: 48px;
-      margin-bottom: 20px;
+    .manifesto-quote {
+      font-size: clamp(18px, 3vw, 24px);
+      font-weight: 300;
+      line-height: 1.8;
+      font-style: italic;
+      margin-bottom: 32px;
+      color: rgba(245,240,232,0.9);
     }
     
-    .belief-card h3 {
-      font-family: 'Playfair Display', serif;
-      font-size: 20px;
-      font-weight: 600;
-      margin-bottom: 12px;
-    }
+    .manifesto-quote::before { content: '"'; }
+    .manifesto-quote::after { content: '"'; }
     
-    .belief-card p {
-      font-size: 14px;
-      color: rgba(255,255,255,0.5);
-      line-height: 1.7;
+    .manifesto-ref {
+      font-size: 12px;
+      letter-spacing: 2px;
+      color: rgba(245,240,232,0.4);
+      text-transform: uppercase;
     }
     
     /* FOOTER */
     footer {
-      padding: 60px 40px 30px;
-      border-top: 1px solid rgba(255,255,255,0.05);
+      padding: 80px 48px 40px;
+      background: var(--black);
+      border-top: 1px solid rgba(245,240,232,0.05);
     }
     
     .footer-content {
-      max-width: 1100px;
+      max-width: 1200px;
       margin: 0 auto;
       text-align: center;
     }
     
     .footer-logo {
-      font-family: 'Playfair Display', serif;
-      font-size: 24px;
-      font-weight: 700;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 36px;
       letter-spacing: 6px;
-      margin-bottom: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-    }
-    
-    .footer-logo .dot {
-      width: 8px;
-      height: 8px;
-      background: var(--red);
-      border-radius: 50%;
+      color: var(--maroon);
+      text-shadow: 
+        -2px -2px 0 var(--cream),
+        2px -2px 0 var(--cream),
+        -2px 2px 0 var(--cream),
+        2px 2px 0 var(--cream);
+      margin-bottom: 24px;
+      display: inline-block;
     }
     
     footer p {
       font-size: 12px;
-      color: rgba(255,255,255,0.4);
-      margin-bottom: 30px;
+      color: rgba(245,240,232,0.4);
+      letter-spacing: 2px;
+      margin-bottom: 40px;
     }
     
-    .social-links {
+    .social {
       display: flex;
       gap: 16px;
       justify-content: center;
-      margin-bottom: 30px;
+      margin-bottom: 40px;
     }
     
-    .social-links a {
+    .social a {
       width: 44px;
       height: 44px;
-      border-radius: 50%;
-      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(245,240,232,0.2);
       display: flex;
       align-items: center;
       justify-content: center;
-      color: var(--white);
+      color: var(--cream);
       text-decoration: none;
-      font-size: 14px;
-      font-weight: 700;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1px;
       transition: all 0.3s;
     }
     
-    .social-links a:hover {
-      background: var(--red);
-      transform: translateY(-3px);
+    .social a:hover {
+      background: var(--cream);
+      color: var(--black);
     }
     
-    .footer-bottom {
-      padding-top: 20px;
-      border-top: 1px solid rgba(255,255,255,0.05);
-    }
-    
-    .footer-bottom p {
-      font-size: 11px;
-      margin-bottom: 0;
+    .copyright {
+      font-size: 10px;
+      color: rgba(245,240,232,0.25);
+      letter-spacing: 2px;
+      padding-top: 40px;
+      border-top: 1px solid rgba(245,240,232,0.05);
     }
     
     /* MOBILE */
     @media (max-width: 768px) {
       nav {
-        padding: 16px 20px;
+        padding: 16px 24px;
       }
       
       .nav-links { display: none; }
       
-      .hero { padding: 100px 20px 60px; }
+      .hero { padding: 100px 24px 60px; }
       
-      .hero-logo {
-        letter-spacing: 8px;
+      .statement, .collection, .manifesto {
+        padding: 80px 24px;
       }
       
-      .hero-logo .dot {
-        width: 14px;
-        height: 14px;
-        margin: 0 10px;
+      .products-grid {
+        grid-template-columns: 1fr;
       }
       
-      .products, .beliefs {
-        padding: 60px 20px;
-      }
-      
-      .footer-content {
-        padding: 0;
+      .product-image {
+        height: 320px;
       }
     }
   </style>
@@ -396,113 +360,79 @@
 
   <!-- NAV -->
   <nav>
-    <div class="logo">IAM<span class="dot"></span></div>
+    <div class="nav-logo">IAM</div>
     <ul class="nav-links">
-      <li><a href="#products">Collection</a></li>
-      <li><a href="#beliefs">Faith</a></li>
+      <li><a href="#collection">Collection</a></li>
+      <li><a href="#manifesto">Our Faith</a></li>
     </ul>
-    <a href="#products" class="btn btn-primary">Shop Now</a>
+    <a href="#collection" class="cta" style="padding:12px 28px;font-size:10px;">Shop Now</a>
   </nav>
 
   <!-- HERO -->
   <section class="hero">
-    <div class="hero-logo">
-      IAM
-      <span class="dot"></span>
-    </div>
+    <div class="hero-logo">IAM</div>
     <p class="tagline">Faith In Every Thread</p>
-    <a href="#products" class="btn btn-primary">Shop Collection</a>
+    <a href="#collection" class="cta">View Collection</a>
   </section>
 
-  <!-- PRODUCTS -->
-  <section class="products" id="products">
+  <!-- STATEMENT -->
+  <section class="statement">
+    <h2>WE ARE NOT OF THIS WORLD.<br>WE ARE FOR SOMETHING MORE.</h2>
+  </section>
+
+  <!-- COLLECTION -->
+  <section class="collection" id="collection">
     <div class="section-header">
-      <h2 class="section-title">The Collection</h2>
-      <p class="section-subtitle">Premium Christian Streetwear</p>
+      <p class="section-label">SS26 Collection</p>
+      <h2 class="section-title">THE DROPS</h2>
     </div>
     
     <div class="products-grid">
-      <div class="product-card">
+      <div class="product">
         <div class="product-image">👕</div>
-        <div class="product-info">
-          <h3 class="product-name">"I AM" Essential Tee</h3>
-          <p class="product-desc">Premium cotton. Bold statement. Everyday fit.</p>
-          <div class="product-footer">
-            <span class="product-price">$45</span>
-            <button class="product-btn">Add to Cart</button>
-          </div>
-        </div>
+        <h3 class="product-name">Essential Tee</h3>
+        <p class="product-desc">Premium heavyweight cotton. Screen-printed.</p>
+        <p class="product-price">$48</p>
       </div>
       
-      <div class="product-card">
+      <div class="product">
         <div class="product-image">🧥</div>
-        <div class="product-info">
-          <h3 class="product-name">"Faith Over Fear" Hoodie</h3>
-          <p class="product-desc">Ultra-soft fleece. Deep pocket. Bold back print.</p>
-          <div class="product-footer">
-            <span class="product-price">$75</span>
-            <button class="product-btn">Add to Cart</button>
-          </div>
-        </div>
+        <h3 class="product-name">Over hoodie</h3>
+        <p class="product-desc">380gsm fleece. Oversized fit. Embroidered.</p>
+        <p class="product-price">$118</p>
       </div>
       
-      <div class="product-card">
+      <div class="product">
         <div class="product-image">🧢</div>
-        <div class="product-info">
-          <h3 class="product-name">"Kingdom" Cap</h3>
-          <p class="product-desc">Premium embroidered logo. Adjustable fit.</p>
-          <div class="product-footer">
-            <span class="product-price">$35</span>
-            <button class="product-btn">Add to Cart</button>
-          </div>
-        </div>
+        <h3 class="product-name">Camp Cap</h3>
+        <p class="product-desc">6-panel structured. Woven label.</p>
+        <p class="product-price">$38</p>
       </div>
     </div>
   </section>
 
-  <!-- BELIEFS -->
-  <section class="beliefs" id="beliefs">
-    <div class="section-header">
-      <h2 class="section-title">What We Stand For</h2>
-      <p class="section-subtitle">Faith Is Not Hidden. It's Worn.</p>
-    </div>
-    
-    <div class="beliefs-grid">
-      <div class="belief-card">
-        <div class="belief-icon">🔥</div>
-        <h3>Unapologetically Bold</h3>
-        <p>For those who refuse to hide their light. We create for the bold, the brave, the unashamed.</p>
-      </div>
-      
-      <div class="belief-card">
-        <div class="belief-icon">✝️</div>
-        <h3>Rooted In Christ</h3>
-        <p>Every stitch carries purpose. Born from faith, built for the faithful, dedicated to spreading His light.</p>
-      </div>
-      
-      <div class="belief-card">
-        <div class="belief-icon">👑</div>
-        <h3>Kingdom First</h3>
-        <p>We believe in the power of faith to transform. Part of every sale supports Christian organizations worldwide.</p>
-      </div>
+  <!-- MANIFESTO -->
+  <section class="manifesto" id="manifesto">
+    <div class="manifesto-content">
+      <p class="section-label">Our Foundation</p>
+      <p class="manifesto-quote">I am the way, the truth, and the life. No one comes to the Father except through me.</p>
+      <p class="manifesto-ref">— John 14:6</p>
     </div>
   </section>
 
   <!-- FOOTER -->
   <footer>
     <div class="footer-content">
-      <div class="footer-logo">IAM<span class="dot"></span></div>
-      <p>Faith In Every Thread. Christian Streetwear for those who refuse to hide their light.</p>
+      <div class="footer-logo">IAM</div>
+      <p>Faith In Every Thread</p>
       
-      <div class="social-links">
+      <div class="social">
         <a href="#">IG</a>
         <a href="#">TT</a>
         <a href="#">TW</a>
       </div>
       
-      <div class="footer-bottom">
-        <p>© 2026 IAM Clothing. All rights reserved. Created for His glory.</p>
-      </div>
+      <p class="copyright">© 2026 IAM. All Rights Reserved. Soli Deo Gloria.</p>
     </div>
   </footer>
 
